@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="id" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahira's portfolio</title>
+    
+    <!-- Meta SEO Tags -->
+    <meta name="description" content="Portofolio pribadi Sahira Hirda Aprilia, seorang kreator kriya dan seni.">
+    <meta name="keywords" content="portfolio, kriya, seni, art, creative, portofolio sahira">
+    <meta name="author" content="Sahira Hirda Aprilia">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons: Lucide (Dihapus karena tidak digunakan, untuk loading lebih cepat) -->
+
+    <style>
+        /* Menggunakan font Inter sebagai default */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Styling untuk Dark Mode dan Light Mode */
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #111827;
+            --card-bg: #f9fafb;
+            --border-color: #e5e7eb;
+            --primary-color: #7c3aed; /* Violet/Ungu */
+        }
+
+        html.dark {
+            --bg-color: #111827;
+            --text-color: #f9fafb;
+            --card-bg: #1f2937;
+            --border-color: #374151;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        /* Animasi Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Styling tambahan untuk elemen UI */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        html.dark .glass-effect {
+            background: rgba(17, 24, 39, 0.1);
+            border: 1px solid rgba(55, 65, 81, 0.3);
+        }
+        
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--card-bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        
+        /* === FITUR BARU: CSS Preloader === */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--bg-color);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease-out;
+        }
+        #preloader.loaded {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .spinner {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: 6px solid var(--border-color);
+            border-top-color: var(--primary-color);
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* === FITUR BARU: CSS Tombol Scroll to Top === */
+        #scroll-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 40;
+            width: 48px;
+            height: 48px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.3s, transform 0.3s;
+            visibility: hidden;
+            border: none;
+            cursor: pointer;
+        }
+        #scroll-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+            visibility: visible;
+        }
+        
+        /* === FITUR BARU: CSS Navigasi Aktif === */
+        aside ul a.active-link {
+            background-color: #f5f3ff; /* Violet 100 */
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        html.dark aside ul a.active-link {
+            background-color: #374151; /* Gray 700 */
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- === FITUR BARU: HTML Preloader === -->
+    <div id="preloader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Container Utama -->
+    <div id="root" class="flex">
+        <!-- Sidebar (Navigasi Samping) -->
+        <aside id="sidebar" class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full sm:translate-x-0" style="background-color: var(--card-bg); border-right: 1px solid var(--border-color);">
+            <div class="h-full px-3 py-4 overflow-y-auto">
+                <a href="#" class="flex items-center ps-2.5 mb-5">
+                    <svg class="h-6 w-6 mr-2 text-violet-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                    <span class="self-center text-xl font-semibold whitespace-nowrap" data-lang-key="nama">Sahira Hirda A.</span>
+                </a>
+                <ul class="space-y-2 font-medium">
+                    <!-- Nav links sekarang memiliki ID unik untuk JS -->
+                    <li><a id="nav-hero" href="#hero" class="flex items-center p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 group"><span data-lang-key="beranda">Beranda</span></a></li>
+                    <li><a id="nav-about" href="#about" class="flex items-center p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 group"><span data-lang-key="tentang">Tentang Saya</span></a></li>
+                    <li><a id="nav-skills" href="#skills" class="flex items-center p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 group"><span data-lang-key="keahlianJudul">Keahlian</span></a></li>
+                    <li><a id="nav-portfolio" href="#portfolio" class="flex items-center p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 group"><span data-lang-key="portofolio">Portofolio</span></a></li>
+                    <li><a id="nav-contact" href="#contact" class="flex items-center p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 group"><span data-lang-key="kontak">Kontak</span></a></li>
+                </ul>
+                <div class="absolute bottom-5 left-5 right-5">
+                    <p class="text-xs text-center text-gray-500 dark:text-gray-400">&copy; 2025 Sahira Hirda. <br><span data-lang-key="hakCipta">Hak Cipta Dilindungi.</span></p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Konten Utama -->
+        <main class="sm:ml-64 w-full">
+            <!-- Header / Navbar -->
+            <header class="sticky top-0 z-30 w-full p-4 glass-effect">
+                <div class="flex items-center justify-between">
+                    <button id="sidebar-toggle" class="sm:hidden p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-inset focus:ring-violet-500">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+                    </button>
+                    <!-- Search Bar -->
+                    <div class="relative flex-1 max-w-xs">
+                        <input id="search-input" type="text" data-lang-placeholder="cariPortofolio" placeholder="Cari portofolio..." class="w-full py-2 pl-10 pr-4 border rounded-full focus:outline-none focus:ring-2 focus:ring-violet-500" style="background-color: var(--card-bg); border-color: var(--border-color);">
+                        <div class="absolute inset-y-0 left-0 flex items-center pl-3">
+                            <svg class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-4">
+                        <!-- Dark / Light Mode Toggle -->
+                        <button id="theme-toggle" class="p-2 rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-violet-500" style="background-color: var(--card-bg);">
+                            <svg id="theme-icon-light" class="h-5 w-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                            <svg id="theme-icon-dark" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                        </button>
+                        <!-- Language Switcher -->
+                        <div class="relative">
+                            <select id="language-switcher" class="appearance-none w-full py-2 pl-3 pr-8 border rounded-full focus:outline-none focus:ring-2 focus:ring-violet-500" style="background-color: var(--card-bg); border-color: var(--border-color);">
+                                <option value="id">ID</option>
+                                <option value="en">EN</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Hero Section -->
+            <section id="hero" class="relative min-h-screen flex items-center justify-center p-8 overflow-hidden">
+                <video autoplay muted loop playsinline class="absolute z-0 w-auto min-w-full min-h-full max-w-none">
+                     <source src="https://drive.google.com/file/d/1uCOjiGz_jRbTM8oiEIOkIZ4Ndhx5c1cB/view?usp=drivesdk" type="video/mp4">
+                     Browser Anda tidak mendukung tag video.
+                </video>
+                <div class="absolute inset-0 bg-violet-900 opacity-60 z-10"></div>
+                <div class="relative z-20 text-center text-white">
+                    <h1 class="text-4xl md:text-6xl font-extrabold mb-4 reveal" data-lang-key="salam">Halo, Saya Sahira Hirda Aprilia</h1>
+                    <p class="text-xl md:text-2xl mb-8 reveal" style="transition-delay: 200ms;" data-lang-key="profesi">Pecinta kriya, seni,dan kreativitas</p>
+                    <div class="flex justify-center space-x-4">
+                        <a href="#portfolio" class="px-8 py-3 bg-violet-600 rounded-full hover:bg-violet-700 transition duration-300 reveal" style="transition-delay: 400ms;" data-lang-key="lihatPortofolio">Lihat Portofolio</a>
+                        <button id="video-popup-btn" class="px-8 py-3 bg-transparent border-2 border-white rounded-full hover:bg-white hover:text-black transition duration-300 reveal" style="transition-delay: 600ms;" data-lang-key="tontonVideo">Kisah karya</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Biodata Saya (About) -->
+            <section id="about" class="py-20 px-8">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-3xl font-bold text-center mb-12 reveal" data-lang-key="tentangJudul">Tentang Saya</h2>
+                    <div class="flex flex-col md:flex-row items-center gap-12">
+                        <div class="md:w-1/3 reveal">
+                            <img src="ISI.JPG" alt="Foto Profil Sahira" class="rounded-full shadow-lg w-full">
+                        </div>
+                        <div class="md:w-2/3 reveal" style="transition-delay: 200ms;">
+                            <p class="mb-4" data-lang-key="bio1">Saya adalah seorang siswa yang sedang mempersiapkan diri untuk menjadi mahasiswa. Saya memiliki ketertarikan dan kemampuan dalam bidang kriya atau kerajinan tangan.</p>
+                            <p class="mb-6" data-lang-key="bio2">Saya juga memiliki pengalaman berharga dalam lomba kriya di tingkat kabupaten dan provinsi. Melalui pengalaman tersebut, saya belajar untuk terus mengasah kreativitas, ketelitian, dan kemampuan menghasilkan karya yang bernilai seni serta bermanfaat.</p>
+                            <a href="#" class="inline-block px-6 py-3 border-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition" style="border-color: var(--text-color);" data-lang-key="unduhCV">Unduh CV</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Statistik / Counter -->
+            <section id="stats" class="py-20 px-8" style="background-color: var(--card-bg);">
+                <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div class="reveal">
+                        <h3 class="text-4xl font-bold text-violet-500 counter" data-target="3">0</h3>
+                        <p class="mt-2" data-lang-key="stat1">Tahun pengalaman mengembangkan kreativitas</p>
+                    </div>
+                    <div class="reveal" style="transition-delay: 150ms;">
+                        <h3 class="text-4xl font-bold text-violet-500 counter" data-target="7">0</h3>
+                        <p class="mt-2" data-lang-key="stat2">Proyek dan karya pribadi</p>
+                    </div>
+                    <div class="reveal" style="transition-delay: 300ms;">
+                        <h3 class="text-4xl font-bold text-violet-500 counter" data-target="100">0</h3>
+                        <p class="mt-2" data-lang-key="stat3">Semangat belajar dan berinovasi (%)</p>
+                    </div>
+                    <div class="reveal" style="transition-delay: 450ms;">
+                        <h3 class="text-4xl font-bold text-violet-500 counter" data-target="4">0</h3>
+                        <p class="mt-2" data-lang-key="stat4">Kegiatan ekstrakurikuler</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Keahlian dan Pengalaman (Disatukan dari HTML terpisah) -->
+			<section id="skills" class="py-20 px-8">
+                <div class="max-w-5xl mx-auto">
+                    <h2 class="text-3xl font-bold text-center mb-12 reveal" data-lang-key="keahlianJudul">Keahlian & Pengalaman</h2>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- KIRI: Keahlian Teknis -->
+                        <div class="reveal p-6 rounded-lg shadow-md" style="background-color: var(--card-bg);">
+                            <h3 class="text-xl font-semibold mb-4" data-lang-key="keahlianSubJudul">Keahlian Teknis</h3>
+                            
+                            <div class="skill mb-4">
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-base font-medium" data-lang-key="skill1Nama">Pembuatan kriya</span>
+                                    <span class="text-sm font-medium text-violet-500">85%</span>
+                                </div>
+                                <div class="w-full rounded-full h-2.5" style="background-color: var(--border-color);">
+                                    <div class="bg-violet-500 h-2.5 rounded-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="skill mb-4">
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-base font-medium" data-lang-key="skill2Nama">Membatik (manual)</span>
+                                    <span class="text-sm font-medium text-violet-500">75%</span>
+                                </div>
+                                <div class="w-full rounded-full h-2.5" style="background-color: var(--border-color);">
+                                    <div class="bg-violet-500 h-2.5 rounded-full" style="width: 75%"></div>
+                                </div>
+                            </div>
+
+                            <div class="skill mb-4">
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-base font-medium" data-lang-key="skill3Nama">Menjahit (mesin portable)</span>
+                                    <span class="text-sm font-medium text-violet-500">70%</span>
+                                </div>
+                                <div class="w-full rounded-full h-2.5" style="background-color: var(--border-color);">
+                                    <div class="bg-violet-500 h-2.5 rounded-full" style="width: 70%"></div>
+                                </div>
+                            </div>
+
+                            <div class="skill mb-4">
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-base font-medium" data-lang-key="skill4Nama">Manajemen proyek seni</span>
+                                    <span class="text-sm font-medium text-violet-500">80%</span>
+                                </div>
+                                <div class="w-full rounded-full h-2.5" style="background-color: var(--border-color);">
+                                    <div class="bg-violet-500 h-2.5 rounded-full" style="width: 80%"></div>
+                                </div>
+                            </div>
+
+                        </div>
+                        
+                        <!-- KANAN: Pengalaman -->
+                        <div class="reveal p-6 rounded-lg shadow-md" style="background-color: var(--card-bg); transition-delay: 200ms;">
+                            <h3 class="text-xl font-semibold mb-4" data-lang-key="pengalamanSubJudul">Pengalaman & Kepemimpinan</h3>
+                            <ul class="relative border-l" style="border-color: var(--border-color);">
+                                <li class="mb-6 ml-4">
+                                    <div class="absolute w-3 h-3 bg-violet-500 rounded-full mt-1.5 -left-1.5"></div>
+                                    <time class="mb-1 text-sm font-normal leading-none text-gray-500 dark:text-gray-400" data-lang-key="exp1Tahun">Tingkat Kabupaten</time>
+                                    <h4 class="text-lg font-semibold" data-lang-key="exp1Pos">Peserta FLS2N Kriya</h4>
+                                    <p class="text-base font-normal" data-lang-key="exp1Desk">Mewakili sekolah pada lomba kriya tingkat kabupaten.</p>
+                                </li>
+                                <li class="mb-6 ml-4">
+                                    <div class="absolute w-3 h-3 bg-violet-500 rounded-full mt-1.5 -left-1.5"></div>
+                                    <time class="mb-1 text-sm font-normal leading-none text-gray-500 dark:text-gray-400" data-lang-key="exp2Tahun">Tingkat Provinsi</time>
+                                    <h4 class="text-lg font-semibold" data-lang-key="exp2Pos">Peserta FLS2N Kriya</h4>
+                                    <p class="text-base font-normal" data-lang-key="exp2Desk">Lolos ke tahap provinsi dan memperluas pengalaman pameran.</p>
+                                </li>
+                                <li class="mb-6 ml-4">
+                                    <div class="absolute w-3 h-3 bg-violet-500 rounded-full mt-1.5 -left-1.5"></div>
+                                    <time class="mb-1 text-sm font-normal leading-none text-gray-500 dark:text-gray-400" data-lang-key="exp3Tahun">SMA</time>
+                                    <h4 class="text-lg font-semibold" data-lang-key="exp3Pos">Ketua Smansa Creative Art</h4>
+                                    <p class="text-base font-normal" data-lang-key="exp3Desk">Mengelola kegiatan seni sekolah dan memimpin proyek kreatif.</p>
+                                </li>
+                                <li class="ml-4">
+                                    <div class="absolute w-3 h-3 bg-violet-500 rounded-full mt-1.5 -left-1.5"></div>
+                                    <time class="mb-1 text-sm font-normal leading-none text-gray-500 dark:text-gray-400" data-lang-key="exp4Tahun">SD & SMP</time>
+                                    <h4 class="text-lg font-semibold" data-lang-key="exp4Pos">Ketua Paskibra</h4>
+                                    <p class="text-base font-normal" data-lang-key="exp4Desk">Memimpin latihan, mengorganisir kegiatan, dan melatih kedisiplinan.</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+			</section>
+
+            <!-- Galeri Portofolio -->
+            <section id="portfolio" class="py-20 px-8" style="background-color: var(--card-bg);">
+                <div class="max-w-6xl mx-auto">
+                    <h2 class="text-3xl font-bold text-center mb-12 reveal" data-lang-key="portofolioJudul">Galeri Portofolio</h2>
+                    
+                    <!-- Filter Buttons -->
+                    <div class="flex justify-center mb-8 space-x-2 md:space-x-4 reveal">
+                        <button class="px-4 py-2 text-sm md:text-base rounded-full portfolio-filter" data-filter="all" data-lang-key="filterSemua">Semua</button>
+                        <button class="px-4 py-2 text-sm md:text-base rounded-full portfolio-filter" data-filter="kriya" data-lang-key="filterKriya">Kriya</button>
+                        <button class="px-4 py-2 text-sm md:text-base rounded-full portfolio-filter" data-filter="batik" data-lang-key="filterBatik">Batik</button>
+                        <button class="px-4 py-2 text-sm md:text-base rounded-full portfolio-filter" data-filter="aksesoris" data-lang-key="filterAksesoris">Aksesoris</button>
+                    </div>
+
+                    <!-- Portfolio Grid (Struktur HTML Diubah untuk Pencarian) -->
+                    <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        
+                        <div class="portfolio-item reveal rounded-lg shadow-md overflow-hidden" data-category="kriya" style="background-color: var(--bg-color);">
+                            <img src="kaya+sahira.jpg" alt="Karya Kabupaten" class="w-full h-64 object-cover transition duration-300 transform hover:scale-105">
+                            <div class="p-4">
+                                <h3 class="font-semibold" data-lang-key="karya1Judul">Karya Kabupaten</h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-400" data-lang-key="karya1Deskripsi">Karya kriya untuk FLS2N tingkat kabupaten. Tema eksplorasi material.</p>
+                            </div>
+                        </div>
+
+                        <div class="portfolio-item reveal rounded-lg shadow-md overflow-hidden" data-category="kriya" style="background-color: var(--bg-color);">
+                            <img src="karya provinsi (2).jpg" alt="Karya Provinsi" class="w-full h-64 object-cover transition duration-300 transform hover:scale-105">
+                            <div class="p-4">
+                                <h3 class="font-semibold" data-lang-key="karya2Judul">Karya Provinsi</h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-400" data-lang-key="karya2Deskripsi">Karya kriya untuk FLS2N tingkat provinsi. Fokus pada detail dan finishing.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="portfolio-item reveal rounded-lg shadow-md overflow-hidden" data-category="aksesoris" style="background-color: var(--bg-color);">
+                            <img src="liontin.jpg" alt="Liontin Kriya" class="w-full h-64 object-cover transition duration-300 transform hover:scale-105">
+                            <div class="p-4">
+                                <h3 class="font-semibold" data-lang-key="karya3Judul">Liontin Kriya</h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-400" data-lang-key="karya3Deskripsi">Aksesoris liontin buatan tangan dengan teknik kriya.</p>
+                            </div>
+                        </div>
+
+                         <div class="portfolio-item reveal rounded-lg shadow-md overflow-hidden" data-category="batik" style="background-color: var(--bg-color);">
+                            <img src="batik.jpg" alt="Proyek Batik" class="w-full h-64 object-cover transition duration-300 transform hover:scale-105">
+                            <div class="p-4">
+                                <h3 class="font-semibold" data-lang-key="karya4Judul">Proyek Batik Manual</h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-400" data-lang-key="karya4Deskripsi">Kain batik tulis manual, dari desain, canting, hingga pewarnaan.</p>
+                            </div>
+                        </div>
+
+						<div class="portfolio-item reveal rounded-lg shadow-md overflow-hidden" data-category="aksesoris" style="background-color: var(--bg-color);">
+                            <img src="headpiece.jpg" alt="Headpiece" class="w-full h-64 object-cover transition duration-300 transform hover:scale-105">
+                            <div class="p-4">
+                                <h3 class="font-semibold" data-lang-key="karya5Judul">Headpiece Karnaval</h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-400" data-lang-key="karya5Deskripsi">Aksesoris kepala (headpiece) untuk kegiatan karnaval sekolah.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Pesan Jika Tidak Ditemukan -->
+                    <div id="no-results" class="text-center py-12 hidden">
+                        <h3 class="text-2xl font-semibold" data-lang-key="noResultsTitle">Tidak Ditemukan</h3>
+                        <p class="text-gray-500" data-lang-key="noResultsDesc">Portofolio yang Anda cari tidak ditemukan. Coba kata kunci lain.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Kontak Saya -->
+            <section id="contact" class="py-20 px-8">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-3xl font-bold text-center mb-12 reveal" data-lang-key="kontakJudul">Hubungi Saya</h2>
+                    <div class="grid md:grid-cols-2 gap-12">
+                        <!-- Formulir Kontak -->
+                        <div class="reveal">
+                            <form id="contact-form">
+                                <!-- CATATAN: 'name' di form ini adalah nama PENGIRIM, bukan nama Anda -->
+                                <div class="mb-4">
+                                    <label for="name" class="block mb-2" data-lang-key="formNama">Nama Anda</label>
+                                    <input type="text" id="name" name="name" required class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500" style="background-color: var(--card-bg); border-color: var(--border-color);">
+                                </div>
+                                <div class="mb-4">
+                                    <label for="email" class="block mb-2">Email Anda</label>
+                                    <input type="email" id="email" name="email" required class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500" style="background-color: var(--card-bg); border-color: var(--border-color);">
+                                </div>
+                                <div class="mb-4">
+                                    <label for="message" class="block mb-2" data-lang-key="formPesan">Pesan</label>
+                                    <textarea id="message" name="message" rows="4" required class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500" style="background-color: var(--card-bg); border-color: var(--border-color);"></textarea>
+                                </div>
+                                <button type="submit" class="w-full px-6 py-3 bg-violet-600 text-white rounded-lg hover:bg-violet-700 transition" data-lang-key="formKirim">Kirim Pesan</button>
+                            </form>
+                            <p id="form-status" class="mt-4 text-center"></p>
+                        </div>
+                        
+                        <!-- Info Kontak & Peta -->
+                        <div class="reveal" style="transition-delay: 200ms;">
+                            <h3 class="text-xl font-semibold mb-4" data-lang-key="infoKontak">Info Kontak</h3>
+                            
+                            <!-- *** UNTUK MENGUBAH ALAMAT: Edit teks di bawah ini *** -->
+                            <p class="mb-2"><strong>Email:</strong> sahirahirda24@gmail.com</p>
+                            <p class="mb-2"><strong>Telepon(WA):</strong> +62 831-0824-6703</p>
+                            <p class="mb-6"><strong>Lokasi:</strong> Subang, Jawa Barat, Indonesia</p>
+                            <!-- *************************************************** -->
+
+                            <div class="w-full h-64 rounded-lg overflow-hidden border" style="border-color: var(--border-color);">
+                                <!-- *** UNTUK MENGUBAH ALAMAT PETA: Ganti 'src' di bawah ini *** -->
+                                <iframe 
+                                    src="https://www.google.com/maps/embed?pb=!4v1763191418179!6m8!1m7!1symWtlTmEMyPExcdqtvVYEg!2m2!1d-6.558395399263736!2d107.8009411051912!3f33.84577411524156!4f-12.812262986350888!5f0.7820865974627469" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade></iframe>" 
+                                    width="100%" 
+                                    height="100%" 
+                                    style="border:0;" 
+                                    allowfullscreen="" 
+                                    loading="lazy" 
+                                    referrerpolicy="no-referrer-when-downgrade">
+                                </iframe>
+                                <!-- ********************************************************* -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Chatbot / Live Chat (Tetap sebagai simulasi UI) -->
+    <div id="chatbot-container" class="fixed bottom-5 right-5 z-40">
+        <button id="chatbot-toggle" class="w-16 h-16 bg-violet-600 rounded-full flex items-center justify-center text-white shadow-lg hover:bg-violet-700 transition">
+            <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+        </button>
+        <div id="chatbot-window" class="hidden absolute bottom-20 right-0 w-80 h-96 rounded-lg shadow-2xl flex flex-col" style="background-color: var(--card-bg); border: 1px solid var(--border-color);">
+            <div class="p-4 border-b" style="border-color: var(--border-color);">
+                <h4 class="font-semibold" data-lang-key="chatJudul">Live Chat</h4>
+            </div>
+            <div class="flex-1 p-4 overflow-y-auto">
+                <p class="text-sm p-2 rounded-lg bg-violet-100 dark:bg-violet-900" data-lang-key="chatSalam">Halo! Ada yang bisa saya bantu?</p>
+            </div>
+            <div class="p-2 border-t" style="border-color: var(--border-color);">
+                <input type="text" data-lang-placeholder="ketikPesan" placeholder="Ketik pesan..." class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-1 focus:ring-violet-500" style="background-color: var(--bg-color); border-color: var(--border-color);">
+            </div>
+        </div>
+    </div>
+    
+    <!-- Video Popup Modal -->
+    <div id="video-modal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 hidden p-4">
+        <div class="relative w-full max-w-3xl bg-black rounded-lg shadow-lg">
+            <button id="close-modal-btn" class="absolute -top-3 -right-3 w-8 h-8 bg-white text-black rounded-full text-2xl flex items-center justify-center leading-none">&times;</button>
+            <div class="aspect-video"> <!-- Menggunakan aspect-ratio 16:9 -->
+                <iframe id="youtube-video" class="w-full h-full" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+    
+    <!-- === FITUR BARU: HTML Tombol Scroll to Top === -->
+    <button id="scroll-to-top" title="Kembali ke atas">
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // === FITUR BARU: Preloader ===
+            const preloader = document.getElementById('preloader');
+            window.addEventListener('load', () => {
+                preloader.classList.add('loaded');
+            });
+
+            // === Dark / Light Mode Toggle ===
+            const themeToggle = document.getElementById('theme-toggle');
+            const themeIconLight = document.getElementById('theme-icon-light');
+            const themeIconDark = document.getElementById('theme-icon-dark');
+            
+            if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                themeIconLight.classList.remove('hidden');
+                themeIconDark.classList.add('hidden');
+            } else {
+                document.documentElement.classList.remove('dark');
+                themeIconLight.classList.add('hidden');
+                themeIconDark.classList.remove('hidden');
+            }
+
+            themeToggle.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                themeIconLight.classList.toggle('hidden');
+                themeIconDark.classList.toggle('hidden');
+                
+                if (document.documentElement.classList.contains('dark')) {
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+
+            // === Mobile Sidebar Toggle ===
+            const sidebarToggle = document.getElementById('sidebar-toggle');
+            const sidebar = document.getElementById('sidebar');
+            sidebarToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('-translate-x-full');
+            });
+            // Menutup sidebar saat link di-klik (di mobile)
+            document.querySelectorAll('#sidebar a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!sidebar.classList.contains('-translate-x-full')) {
+                        sidebar.classList.add('-translate-x-full');
+                    }
+                });
+            });
+
+            // === Scroll Animations ===
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+            
+            // === Counter Animation ===
+            const counterObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target;
+                        const target = +el.getAttribute('data-target');
+                        let current = 0;
+                        const increment = target / 100; // Dibuat lebih lambat sedikit
+
+                        const updateCounter = () => {
+                            if (current < target) {
+                                current += increment;
+                                el.innerText = Math.ceil(current).toLocaleString();
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                el.innerText = target.toLocaleString();
+                            }
+                        };
+                        updateCounter();
+                        observer.unobserve(el);
+                    }
+                });
+            }, { threshold: 0.5 });
+            document.querySelectorAll('.counter').forEach(counter => counterObserver.observe(counter));
+
+            // === Chatbot Toggle ===
+            const chatbotToggle = document.getElementById('chatbot-toggle');
+            const chatbotWindow = document.getElementById('chatbot-window');
+            chatbotToggle.addEventListener('click', () => {
+                chatbotWindow.classList.toggle('hidden');
+            });
+            
+            // === FITUR BARU: Tombol Scroll to Top ===
+            const scrollToTopBtn = document.getElementById('scroll-to-top');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    scrollToTopBtn.classList.add('visible');
+                } else {
+                    scrollToTopBtn.classList.remove('visible');
+                }
+            });
+            scrollToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // === FITUR BARU: Navigasi Aktif Saat Menggulir ===
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('#sidebar a[href^="#"]');
+            
+            const navObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+                        const id = entry.target.id;
+                        navLinks.forEach(link => {
+                            link.classList.remove('active-link');
+                            if (link.getAttribute('href') === '#' + id) {
+                                link.classList.add('active-link');
+                            }
+                        });
+                    }
+                });
+            }, { threshold: 0.5 }); // Butuh 50% section terlihat
+            
+            sections.forEach(section => navObserver.observe(section));
+
+            // === Portfolio Filter & Search (Fungsi Gabungan) ===
+            const filterButtons = document.querySelectorAll('.portfolio-filter');
+            const searchInput = document.getElementById('search-input');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+            const noResults = document.getElementById('no-results');
+            let currentFilter = 'all';
+
+            function filterPortfolio() {
+                const searchTerm = searchInput.value.toLowerCase();
+                let itemsFound = 0;
+
+                portfolioItems.forEach(item => {
+                    const category = item.getAttribute('data-category');
+                    const itemText = item.textContent.toLowerCase();
+                    
+                    const matchesFilter = (currentFilter === 'all' || category === currentFilter);
+                    const matchesSearch = (itemText.includes(searchTerm));
+
+                    if (matchesFilter && matchesSearch) {
+                        item.style.display = 'block';
+                        itemsFound++;
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+                
+                // Tampilkan pesan jika tidak ada hasil
+                if (itemsFound === 0) {
+                    noResults.classList.remove('hidden');
+                } else {
+                    noResults.classList.add('hidden');
+                }
+            }
+            
+            // Event listener untuk tombol filter
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    filterButtons.forEach(btn => btn.classList.remove('bg-violet-600', 'text-white'));
+                    this.classList.add('bg-violet-600', 'text-white');
+                    currentFilter = this.getAttribute('data-filter');
+                    filterPortfolio();
+                });
+            });
+            // Atur filter 'all' sebagai default aktif
+            document.querySelector('.portfolio-filter[data-filter="all"]').classList.add('bg-violet-600', 'text-white');
+
+            // Event listener untuk search input
+            searchInput.addEventListener('input', filterPortfolio);
+
+
+            // === Video Popup Modal ===
+            const videoPopupBtn = document.getElementById('video-popup-btn');
+            const videoModal = document.getElementById('video-modal');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const youtubeVideo = document.getElementById('youtube-video');
+            const videoSrc = youtubeVideo.src;
+
+            videoPopupBtn.addEventListener('click', () => {
+                videoModal.classList.remove('hidden');
+                youtubeVideo.src = videoSrc + "?autoplay=1"; // Tambahkan autoplay
+            });
+
+            function closeModal() {
+                videoModal.classList.add('hidden');
+                youtubeVideo.src = ""; // Hentikan video
+            }
+            closeModalBtn.addEventListener('click', closeModal);
+            videoModal.addEventListener('click', (e) => {
+                if (e.target === videoModal) { // Tutup jika klik di luar modal
+                    closeModal();
+                }
+            });
+            
+            // === Contact Form Submission ===
+            const contactForm = document.getElementById('contact-form');
+            const formStatus = document.getElementById('form-status');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                formStatus.textContent = 'Mengirim...';
+                formStatus.style.color = 'gray';
+
+                setTimeout(() => {
+                    formStatus.textContent = 'Pesan berhasil terkirim! (Simulasi)';
+                    formStatus.style.color = 'green';
+                    contactForm.reset();
+                    setTimeout(() => formStatus.textContent = '', 3000);
+                }, 1500);
+            });
+
+            // === Language Switcher ===
+            const languageSwitcher = document.getElementById('language-switcher');
+            const translations = {
+                en: {
+                    nama: "Sahira Hirda A.",
+                    beranda: "Home",
+                    tentang: "About Me",
+                    portofolio: "Portfolio",
+                    kontak: "Contact",
+                    hakCipta: "All Rights Reserved.",
+                    cari: "Search...",
+                    cariPortofolio: "Search portfolio...",
+                    salam: "Hello, I'm Sahira Hirda Aprilia",
+                    profesi: "Craft, art, and creativity enthusiast",
+                    lihatPortofolio: "View Portfolio",
+                    tontonVideo: "Watch My Story",
+                    tentangJudul: "About Me",
+                    bio1: "I am a student preparing for university. I have a keen interest and skills in the field of crafts. ",
+                    bio2: "I also have valuable experience in craft competitions at the district and provincial levels. Through these experiences, I learned to continuously hone my creativity, precision, and ability to create works that are both artistic and functional.",
+                    unduhCV: "Download CV",
+                    stat1: "Years of creative experience",
+                    stat2: "Personal projects & works",
+                    stat3: "Spirit of learning & innovation (%)",
+                    stat4: "Extracurricular activities",
+                    keahlianJudul: "Skills & Experience",
+                    keahlianSubJudul: "Technical Skills",
+                    skill1Nama: "Crafting (planning → result)",
+                    skill2Nama: "Batik (manual)",
+                    skill3Nama: "Sewing (portable machine)",
+                    skill4Nama: "Art project management",
+                    pengalamanSubJudul: "Experience & Leadership",
+                    exp1Tahun: "District Level",
+                    exp1Pos: "FLS2N Craft Participant",
+                    exp1Desk: "Represented the school in the district level craft competition.",
+                    exp2Tahun: "Provincial Level",
+                    exp2Pos: "FLS2N Craft Participant",
+                    exp2Desk: "Qualified for the provincial stage and gained exhibition experience.",
+                    exp3Tahun: "High School",
+                    exp3Pos: "Head of Smansa Creative Art",
+                    exp3Desk: "Managed school art activities and led creative projects.",
+                    exp4Tahun: "Elem. & Junior High",
+                    exp4Pos: "Paskibra Leader",
+                    exp4Desk: "Led drills, organized activities, and trained discipline.",
+                    portofolioJudul: "Portfolio Gallery",
+                    filterSemua: "All",
+                    filterKriya: "Crafts",
+                    filterBatik: "Batik",
+                    filterAksesoris: "Accessories",
+                    karya1Judul: "District Work",
+                    karya1Deskripsi: "Craft work for district FLS2N. Material exploration theme.",
+                    karya2Judul: "Provincial Work",
+                    karya2Deskripsi: "Craft work for provincial FLS2N. Focus on detail and finishing.",
+                    karya3Judul: "Craft Pendant",
+                    karya3Deskripsi: "Handmade pendant accessories using craft techniques.",
+                    karya4Judul: "Manual Batik Project",
+                    karya4Deskripsi: "Manual batik fabric, from design, canting, to dyeing.",
+                    karya5Judul: "Carnival Headpiece",
+                    karya5Deskripsi: "Head accessory (headpiece) for school carnival activities.",
+                    noResultsTitle: "Not Found",
+                    noResultsDesc: "The portfolio you are looking for was not found. Try another keyword.",
+                    kontakJudul: "Contact Me",
+                    formNama: "Your Name",
+                    formPesan: "Message",
+                    formKirim: "Send Message",
+                    infoKontak: "Contact Info",
+                    chatJudul: "Live Chat",
+                    chatSalam: "Hello! How can I help you?",
+                    ketikPesan: "Type a message..."
+                },
+                id: {
+                    nama: "Sahira Hirda A.",
+                    beranda: "Beranda",
+                    tentang: "Tentang Saya",
+                    portofolio: "Portofolio",
+                    kontak: "Kontak",
+                    hakCipta: "Hak Cipta Dilindungi.",
+                    cari: "Cari...",
+                    cariPortofolio: "Cari portofolio...",
+                    salam: "Halo, Saya Sahira Hirda Aprilia",
+                    profesi: "Pecinta kriya, seni, dan kreativitas",
+                    lihatPortofolio: "Lihat Portofolio",
+                    tontonVideo: "Kisah Karya",
+                    tentangJudul: "Tentang Saya",
+                    bio1: "Saya adalah seorang siswa yang sedang mempersiapkan diri untuk menjadi mahasiswa. Saya memiliki ketertarikan dan kemampuan dalam bidang kriya atau kerajinan tangan.",
+                    bio2: "Saya juga memiliki pengalaman berharga dalam lomba kriya di tingkat kabupaten dan provinsi. Melalui pengalaman tersebut, saya belajar untuk terus mengasah kreativitas, ketelitian, dan kemampuan menghasilkan karya yang bernilai seni serta bermanfaat.",
+                    unduhCV: "Unduh CV",
+                    stat1: "Tahun pengalaman mengembangkan kreativitas",
+                    stat2: "Proyek dan karya pribadi",
+                    stat3: "Semangat belajar dan berinovasi (%)",
+                    stat4: "Kegiatan ekstrakurikuler",
+                    keahlianJudul: "Keahlian & Pengalaman",
+                    keahlianSubJudul: "Keahlian Teknis",
+                    skill1Nama: "Pembuatan kriya",
+                    skill2Nama: "Membatik (manual)",
+                    skill3Nama: "Menjahit (mesin portable)",
+                    skill4Nama: "Manajemen proyek seni",
+                    pengalamanSubJudul: "Pengalaman & Kepemimpinan",
+                    exp1Tahun: "Tingkat Kabupaten",
+                    exp1Pos: "Peserta FLS2N Kriya",
+                    exp1Desk: "Mewakili sekolah pada lomba kriya tingkat kabupaten.",
+                    exp2Tahun: "Tingkat Provinsi",
+                    exp2Pos: "Peserta FLS2N Kriya",
+                    exp2Desk: "Lolos ke tahap provinsi dan memperluas pengalaman pameran.",
+                    exp3Tahun: "SMA",
+                    exp3Pos: "Ketua Smansa Creative Art",
+                    exp3Desk: "Mengelola kegiatan seni sekolah dan memimpin proyek kreatif.",
+                    exp4Tahun: "SD & SMP",
+                    exp4Pos: "Ketua Paskibra",
+                    exp4Desk: "Memimpin latihan, mengorganisir kegiatan, dan melatih kedisiplinan.",
+                    portofolioJudul: "Galeri Portofolio",
+                    filterSemua: "Semua",
+                    filterKriya: "Kriya",
+                    filterBatik: "Batik",
+                    filterAksesoris: "Aksesoris",
+                    karya1Judul: "Karya Kabupaten",
+                    karya1Deskripsi: "Karya kriya untuk FLS2N tingkat kabupaten. Tema eksplorasi material.",
+                    karya2Judul: "Karya Provinsi",
+                    karya2Deskripsi: "Karya kriya untuk FLS2N tingkat provinsi. Fokus pada detail dan finishing.",
+                    karya3Judul: "Liontin Kriya",
+                    karya3Deskripsi: "Aksesoris liontin buatan tangan dengan teknik kriya.",
+                    karya4Judul: "Proyek Batik Manual",
+                    karya4Deskripsi: "Kain batik tulis manual, dari desain, canting, hingga pewarnaan.",
+                    karya5Judul: "Headpiece Karnaval",
+                    karya5Deskripsi: "Aksesoris kepala (headpiece) untuk kegiatan karnaval sekolah.",
+                    noResultsTitle: "Tidak Ditemukan",
+                    noResultsDesc: "Portofolio yang Anda cari tidak ditemukan. Coba kata kunci lain.",
+                    kontakJudul: "Hubungi Saya",
+                    formNama: "Nama Anda",
+                    formPesan: "Pesan",
+                    formKirim: "Kirim Pesan",
+                    infoKontak: "Info Kontak",
+                    chatJudul: "Live Chat",
+                    chatSalam: "Halo! Ada yang bisa saya bantu?",
+                    ketikPesan: "Ketik pesan..."
+                }
+            };
+            
+            function setLanguage(lang) {
+                document.documentElement.lang = lang;
+                const langData = translations[lang];
+                document.querySelectorAll('[data-lang-key]').forEach(el => {
+                    const key = el.getAttribute('data-lang-key');
+                    if (langData[key]) {
+                        el.textContent = langData[key];
+                    }
+                });
+                document.querySelectorAll('[data-lang-placeholder]').forEach(el => {
+                    const key = el.getAttribute('data-lang-placeholder');
+                    if (langData[key]) {
+                        el.placeholder = langData[key];
+                    }
+                });
+            }
+
+            languageSwitcher.addEventListener('change', (e) => {
+                setLanguage(e.target.value);
+            });
+
+            // Set initial language
+            setLanguage('id');
+        });
+    </script>
+
+</body>
+</html>
